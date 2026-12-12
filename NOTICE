@@ -1,0 +1,22 @@
+kiosko-plugin-aquarium
+Copyright (c) 2026 Loksly. MIT licence (see LICENSE).
+
+Pictures
+  There are none. Everything on screen is drawn by the code at run time:
+  the water, sunbeams and caustics, the sand, the cave, rocks, plants and
+  coral, the fish (six builds, coloured by kind of agent), the fry, the
+  bubbles, the cloud of ink, the treasure chest and its pearls, the
+  anemone and the little banded fish that is you, the food, the tags and
+  labels, and the card of small screens. No artwork was generated or
+  copied, and none of it imitates a real game or character.
+
+Weather
+  The darker water and the drops on the surface come from the Weather
+  plugin (kiosko-plugin-weather), which reads Open-Meteo.com: weather data
+  by Open-Meteo.com, under Creative Commons Attribution 4.0
+  (https://open-meteo.com/). This plugin asks Open-Meteo for nothing
+  itself.
+
+Sample data
+  The sessions of the demo, the pictures in docs/ and the demo video are
+  made up: invented projects and folders, no real sessions.

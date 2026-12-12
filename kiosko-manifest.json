@@ -1,0 +1,586 @@
+{
+  "manifest": 1,
+  "id": "aquarium",
+  "package": "kiosko-plugin-aquarium",
+  "name": {
+    "en": "Aquarium",
+    "es": "Pecera",
+    "de": "Aquarium",
+    "zh-Hant": "魚缸",
+    "zh-Hans": "鱼缸"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Your AI agent sessions as fish in a calm aquarium: what needs you presses against the glass with a big tag. Feeding time now and then.",
+    "es": "Tus sesiones de agentes IA como peces en una pecera tranquila: lo que te necesita se pega al cristal con una etiqueta grande. De vez en cuando, hora de comer.",
+    "de": "Deine KI-Agenten-Sitzungen als Fische in einem ruhigen Aquarium: Was dich braucht, drückt sich mit einem großen Schild an die Scheibe. Ab und zu Fütterungszeit.",
+    "zh-Hant": "把 AI 代理工作階段變成平靜魚缸裡的魚：需要你的會掛著大標籤貼到玻璃上。偶爾來個餵食時間。",
+    "zh-Hans": "把 AI 智能体会话变成平静鱼缸里的鱼：需要你的会挂着大标签贴到玻璃上。偶尔来个喂食时间。"
+  },
+  "author": "Kiosko",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-aquarium#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-aquarium.git",
+  "icon": "fish",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "agents"
+  ],
+  "tags": [
+    "agents",
+    "claude",
+    "codex",
+    "gemini",
+    "antigravity",
+    "scene",
+    "aquarium",
+    "fish"
+  ],
+  "permissions": {
+    "sources": [
+      "agents/sessions",
+      "weather/current",
+      "calls/active"
+    ]
+  },
+  "riskyOptions": [],
+  "requires": [
+    {
+      "type": "agents/sessions",
+      "plugin": "agents"
+    }
+  ],
+  "capabilities": [
+    "source-deps"
+  ],
+  "kiosko": "0.2.17",
+  "optional": [
+    {
+      "type": "weather/current",
+      "plugin": "weather"
+    },
+    {
+      "type": "calls/active",
+      "plugin": "calls"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "aquarium/tank",
+      "name": {
+        "en": "Aquarium",
+        "es": "Pecera",
+        "de": "Aquarium",
+        "zh-Hant": "魚缸",
+        "zh-Hans": "鱼缸"
+      },
+      "description": {
+        "en": "Your AI agent sessions as fish in a calm aquarium: working ones swim and breathe bubbles; what needs you presses against the glass facing you, with a big tag of how long it has waited, the longest in front. Finished ones rise to the surface for food, a pull request opens the chest, an API error clouds the water with ink, stopped ones sleep on the bottom, subagents are fry.",
+        "es": "Tus sesiones de agentes IA como peces en una pecera tranquila: los que trabajan nadan y echan burbujas; lo que te necesita se pega al cristal mirándote, con una etiqueta grande de cuánto lleva esperando, el más antiguo delante. Los que terminan suben a la superficie a por comida, una pull request abre el cofre, un error de API enturbia el agua con tinta, los parados duermen en el fondo y los subagentes son alevines.",
+        "de": "Deine KI-Agenten-Sitzungen als Fische in einem ruhigen Aquarium: Arbeitende schwimmen und blubbern; was dich braucht, drückt sich an die Scheibe und schaut dich an, mit einem großen Schild, wie lange es wartet, der älteste vorn. Fertige steigen zum Futter an die Oberfläche, ein Pull-Request öffnet die Truhe, ein API-Fehler trübt das Wasser mit Tinte, angehaltene schlafen am Boden, Subagenten sind Jungfische.",
+        "zh-Hant": "把 AI 代理工作階段變成平靜魚缸裡的魚：工作中的魚游來游去、吐泡泡；需要你的會貼到玻璃上望著你，掛著大標籤顯示等了多久，最久的在最前面。完成的浮上水面等餵食，拉取請求會打開寶箱，API 錯誤讓水被墨汁弄濁，停下的在水底睡覺，子代理是小魚苗。",
+        "zh-Hans": "把 AI 智能体会话变成平静鱼缸里的鱼：工作中的鱼游来游去、吐泡泡；需要你的会贴到玻璃上望着你，挂着大标签显示等了多久，最久的在最前面。完成的浮上水面等喂食，拉取请求会打开宝箱，API 错误让水被墨汁弄浑，停下的在水底睡觉，子智能体是小鱼苗。"
+      },
+      "icon": "fish",
+      "category": "agents",
+      "tags": [
+        "agents",
+        "claude",
+        "codex",
+        "gemini",
+        "antigravity",
+        "scene",
+        "aquarium",
+        "fish"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 120
+        },
+        "preferred": {
+          "w": 1920,
+          "h": 462
+        }
+      },
+      "chrome": "bare",
+      "sources": [
+        "agents/sessions",
+        "weather/current",
+        "calls/active"
+      ],
+      "options": {
+        "default": {
+          "labels": "agent",
+          "light": "clock",
+          "sizeBy": "tokens",
+          "you": "",
+          "showYou": true,
+          "showFry": true,
+          "showWeather": true,
+          "projects": [],
+          "agents": [],
+          "senior": "opus, fable, pro, ultra, max",
+          "junior": "haiku, mini, nano, lite, small, ollama, local, llama*, gemma*, phi*, *:*b"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "labels": {
+            "title": "Labels",
+            "description": "The project by each fish, and under it the agent or what it is doing. A fish at the glass always says what it wants and for how long.",
+            "default": "agent",
+            "x-ui": {
+              "label": {
+                "en": "Labels",
+                "es": "Etiquetas",
+                "de": "Etiketten",
+                "zh-Hant": "標籤",
+                "zh-Hans": "标签"
+              },
+              "help": {
+                "en": "The project by each fish, and under it the agent or what it is doing. A fish at the glass always says what it wants and for how long.",
+                "es": "El proyecto junto a cada pez y, debajo, el agente o lo que está haciendo. Un pez en el cristal siempre dice qué quiere y desde hace cuánto.",
+                "de": "Das Projekt bei jedem Fisch und darunter der Agent oder was er gerade tut. Ein Fisch an der Scheibe sagt immer, was er will und seit wann.",
+                "zh-Hant": "每條魚旁顯示專案，下方是代理或正在做的事。貼在玻璃上的魚一定會顯示要什麼、等了多久。",
+                "zh-Hans": "每条鱼旁显示项目，下方是智能体或正在做的事。贴在玻璃上的鱼一定会显示要什么、等了多久。"
+              },
+              "labels": {
+                "agent": {
+                  "en": "Project and agent",
+                  "es": "Proyecto y agente",
+                  "de": "Projekt und Agent",
+                  "zh-Hant": "專案與代理",
+                  "zh-Hans": "项目与智能体"
+                },
+                "state": {
+                  "en": "Project and what it is doing",
+                  "es": "Proyecto y qué hace",
+                  "de": "Projekt und was er tut",
+                  "zh-Hant": "專案與正在做的事",
+                  "zh-Hans": "项目与正在做的事"
+                },
+                "none": {
+                  "en": "None (privacy)",
+                  "es": "Ninguna (privacidad)",
+                  "de": "Keine (Privatsphäre)",
+                  "zh-Hant": "不顯示（隱私）",
+                  "zh-Hans": "不显示（隐私）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "agent",
+              "state",
+              "none"
+            ]
+          },
+          "light": {
+            "title": "Light",
+            "description": "By the clock: dawn, day with sunbeams, dusk, and the tank’s blue lamp at night. Or always the same.",
+            "default": "clock",
+            "x-ui": {
+              "label": {
+                "en": "Light",
+                "es": "Luz",
+                "de": "Licht",
+                "zh-Hant": "光線",
+                "zh-Hans": "光线"
+              },
+              "help": {
+                "en": "By the clock: dawn, day with sunbeams, dusk, and the tank’s blue lamp at night. Or always the same.",
+                "es": "Según la hora: amanecer, día con haces de luz, atardecer y, de noche, la luz azulada de la pecera. O siempre la misma.",
+                "de": "Nach der Uhr: Morgengrauen, Tag mit Lichtstrahlen, Abenddämmerung und nachts die bläuliche Lampe des Aquariums. Oder immer gleich.",
+                "zh-Hant": "依時間：黎明、有光束的白天、黃昏，夜裡是魚缸的藍光。或固定同一種。",
+                "zh-Hans": "按时间：黎明、有光束的白天、黄昏，夜里是鱼缸的蓝光。或固定同一种。"
+              },
+              "labels": {
+                "clock": {
+                  "en": "By the clock",
+                  "es": "Según la hora",
+                  "de": "Nach der Uhr",
+                  "zh-Hant": "依時間",
+                  "zh-Hans": "按时间"
+                },
+                "day": {
+                  "en": "Always day",
+                  "es": "Siempre de día",
+                  "de": "Immer Tag",
+                  "zh-Hant": "永遠是白天",
+                  "zh-Hans": "永远是白天"
+                },
+                "dusk": {
+                  "en": "Always dusk",
+                  "es": "Siempre atardecer",
+                  "de": "Immer Abenddämmerung",
+                  "zh-Hant": "永遠是黃昏",
+                  "zh-Hans": "永远是黄昏"
+                },
+                "night": {
+                  "en": "Always night",
+                  "es": "Siempre de noche",
+                  "de": "Immer Nacht",
+                  "zh-Hant": "永遠是夜晚",
+                  "zh-Hans": "永远是夜晚"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "clock",
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "sizeBy": {
+            "title": "Fish size",
+            "description": "Fish grow (within limits) with the tokens or the cost of their session, when the agents say it. The big models are bigger anyway.",
+            "default": "tokens",
+            "x-ui": {
+              "label": {
+                "en": "Fish size",
+                "es": "Tamaño de los peces",
+                "de": "Fischgröße",
+                "zh-Hant": "魚的大小",
+                "zh-Hans": "鱼的大小"
+              },
+              "help": {
+                "en": "Fish grow (within limits) with the tokens or the cost of their session, when the agents say it. The big models are bigger anyway.",
+                "es": "Los peces crecen (con un límite) con los tokens o el coste de su sesión, cuando los agentes lo dicen. Los modelos grandes, más grandes de todos modos.",
+                "de": "Fische wachsen (begrenzt) mit den Tokens oder Kosten ihrer Sitzung, wenn die Agenten sie angeben. Große Modelle sind ohnehin größer.",
+                "zh-Hant": "魚會隨工作階段的 token 或花費變大（有上限），前提是代理有提供。大模型本來就比較大。",
+                "zh-Hans": "鱼会随会话的 token 或花费变大（有上限），前提是智能体有提供。大模型本来就比较大。"
+              },
+              "labels": {
+                "tokens": {
+                  "en": "By tokens",
+                  "es": "Por tokens",
+                  "de": "Nach Tokens",
+                  "zh-Hant": "依 token",
+                  "zh-Hans": "按 token"
+                },
+                "cost": {
+                  "en": "By cost",
+                  "es": "Por coste",
+                  "de": "Nach Kosten",
+                  "zh-Hant": "依花費",
+                  "zh-Hans": "按花费"
+                },
+                "none": {
+                  "en": "All alike",
+                  "es": "Todos iguales",
+                  "de": "Alle gleich",
+                  "zh-Hant": "全部一樣",
+                  "zh-Hans": "全部一样"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "tokens",
+              "cost",
+              "none"
+            ]
+          },
+          "you": {
+            "title": "Your name",
+            "description": "You are the little banded fish of the anemone. Empty: \"You\".",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Your name",
+                "es": "Tu nombre",
+                "de": "Dein Name",
+                "zh-Hant": "你的名字",
+                "zh-Hans": "你的名字"
+              },
+              "help": {
+                "en": "You are the little banded fish of the anemone. Empty: \"You\".",
+                "es": "Tú eres el pececillo de rayas de la anémona. Vacío: «Tú».",
+                "de": "Du bist der kleine gestreifte Fisch der Anemone. Leer: „Du“.",
+                "zh-Hant": "你是海葵裡那條有條紋的小魚。留空：「你」。",
+                "zh-Hans": "你是海葵里那条有条纹的小鱼。留空：“你”。"
+              },
+              "placeholder": "You"
+            },
+            "type": "string",
+            "maxLength": 24
+          },
+          "showYou": {
+            "title": "You in the anemone",
+            "description": "The anemone by the glass with you in it, on the phone while you are in a call (from the Calls plugin, if it is installed).",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "You in the anemone",
+                "es": "Tú en la anémona",
+                "de": "Du in der Anemone",
+                "zh-Hant": "海葵裡的你",
+                "zh-Hans": "海葵里的你"
+              },
+              "help": {
+                "en": "The anemone by the glass with you in it, on the phone while you are in a call (from the Calls plugin, if it is installed).",
+                "es": "La anémona junto al cristal contigo dentro, al teléfono mientras estás en una llamada (del plugin Llamadas, si está instalado).",
+                "de": "Die Anemone an der Scheibe mit dir darin, am Telefon, solange du in einem Anruf bist (vom Anrufe-Plugin, falls installiert).",
+                "zh-Hant": "玻璃旁的海葵和裡面的你；你通話時會拿著電話（取自「通話」外掛，若已安裝）。",
+                "zh-Hans": "玻璃旁的海葵和里面的你；你通话时会拿着电话（取自“通话”插件，若已安装）。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showFry": {
+            "title": "Subagents as fry",
+            "description": "Tiny fish following a session while its subagents work (three at most, then \"+N\"). Only if the sessions say how many they have.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Subagents as fry",
+                "es": "Subagentes como alevines",
+                "de": "Subagenten als Jungfische",
+                "zh-Hant": "子代理當小魚苗",
+                "zh-Hans": "子智能体当小鱼苗"
+              },
+              "help": {
+                "en": "Tiny fish following a session while its subagents work (three at most, then \"+N\"). Only if the sessions say how many they have.",
+                "es": "Pececillos que siguen a una sesión mientras trabajan sus subagentes (tres como mucho, luego «+N»). Solo si las sesiones dicen cuántos tienen.",
+                "de": "Winzige Fische, die einer Sitzung folgen, solange ihre Subagenten arbeiten (höchstens drei, dann „+N“). Nur wenn die Sitzungen sagen, wie viele sie haben.",
+                "zh-Hant": "工作階段的子代理工作時，會有小魚苗跟著（最多三條，其餘顯示「+N」）。僅限工作階段有提供數量時。",
+                "zh-Hans": "会话的子智能体工作时，会有小鱼苗跟着（最多三条，其余显示“+N”）。仅限会话提供了数量时。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showWeather": {
+            "title": "Weather",
+            "description": "Darker water under clouds and rain, and drops on the surface, from the Weather plugin (if it is installed).",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Weather",
+                "es": "El tiempo",
+                "de": "Wetter",
+                "zh-Hant": "天氣",
+                "zh-Hans": "天气"
+              },
+              "help": {
+                "en": "Darker water under clouds and rain, and drops on the surface, from the Weather plugin (if it is installed).",
+                "es": "El agua más oscura con nubes y lluvia, y gotas en la superficie, del plugin Tiempo (si está instalado).",
+                "de": "Dunkleres Wasser bei Wolken und Regen und Tropfen auf der Oberfläche, vom Wetter-Plugin (falls installiert).",
+                "zh-Hant": "陰天和下雨時水色較暗，水面有雨滴，取自「天氣」外掛（若已安裝）。",
+                "zh-Hans": "阴天和下雨时水色较暗，水面有雨滴，取自“天气”插件（若已安装）。"
+              }
+            },
+            "type": "boolean"
+          },
+          "projects": {
+            "title": "Projects",
+            "description": "Which sessions swim in the tank. Empty: all. Project, repository or folder names or patterns, comma-separated: * matches anything, a leading ! leaves out (web-app, acme-*, !scratch).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Projects",
+                "es": "Proyectos",
+                "de": "Projekte",
+                "zh-Hant": "專案",
+                "zh-Hans": "项目"
+              },
+              "help": {
+                "en": "Which sessions swim in the tank. Empty: all. Project, repository or folder names or patterns, comma-separated: * matches anything, a leading ! leaves out (web-app, acme-*, !scratch).",
+                "es": "Qué sesiones nadan en la pecera. Vacío: todas. Nombres o patrones de proyecto, repositorio o carpeta, separados por comas: * vale por cualquier cosa y un ! delante excluye (web-app, acme-*, !pruebas).",
+                "de": "Welche Sitzungen im Aquarium schwimmen. Leer: alle. Namen oder Muster von Projekten, Repositorys oder Ordnern, durch Kommas getrennt: * passt auf alles, ein ! davor schließt aus (web-app, acme-*, !test).",
+                "zh-Hant": "哪些工作階段在魚缸裡游。留空：全部。填入專案、儲存庫或資料夾的名稱或模式，以逗號分隔：* 代表任意字元，開頭加 ! 則排除（web-app, acme-*, !scratch）。",
+                "zh-Hans": "哪些会话在鱼缸里游。留空：全部。填写项目、仓库或文件夹的名称或模式，用逗号分隔：* 匹配任意内容，开头加 ! 表示排除（web-app, acme-*, !scratch）。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "agents": {
+            "title": "Kinds of agent",
+            "description": "Which kinds of agent swim in the tank, by the agents plugin’s id: claude, codex, gemini, agy, qwen, kimi, opencode… Empty: all; a leading ! leaves out (!gemini).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Kinds of agent",
+                "es": "Tipos de agente",
+                "de": "Agentenarten",
+                "zh-Hant": "代理類型",
+                "zh-Hans": "智能体类型"
+              },
+              "help": {
+                "en": "Which kinds of agent swim in the tank, by the agents plugin’s id: claude, codex, gemini, agy, qwen, kimi, opencode… Empty: all; a leading ! leaves out (!gemini).",
+                "es": "Qué tipos de agente nadan en la pecera, por el identificador del plugin de agentes: claude, codex, gemini, agy, qwen, kimi, opencode… Vacío: todos; un ! delante excluye (!gemini).",
+                "de": "Welche Agentenarten im Aquarium schwimmen, nach der ID des Agenten-Plugins: claude, codex, gemini, agy, qwen, kimi, opencode… Leer: alle; ein ! davor schließt aus (!gemini).",
+                "zh-Hant": "哪些代理類型在魚缸裡游，依代理外掛的 ID：claude、codex、gemini、agy、qwen、kimi、opencode……留空：全部；開頭加 ! 則排除（!gemini）。",
+                "zh-Hans": "哪些智能体类型在鱼缸里游，按智能体插件的 ID：claude、codex、gemini、agy、qwen、kimi、opencode……留空：全部；开头加 ! 表示排除（!gemini）。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "senior": {
+            "title": "Big, showy fish: models",
+            "description": "Models whose fish are bigger, with long golden-edged fins and bright scales: words of the model’s name, or patterns with *. Comma-separated.",
+            "default": "opus, fable, pro, ultra, max",
+            "x-ui": {
+              "label": {
+                "en": "Big, showy fish: models",
+                "es": "Peces grandes y vistosos: modelos",
+                "de": "Große, prächtige Fische: Modelle",
+                "zh-Hant": "大而華麗的魚：模型",
+                "zh-Hans": "大而华丽的鱼：模型"
+              },
+              "help": {
+                "en": "Models whose fish are bigger, with long golden-edged fins and bright scales: words of the model’s name, or patterns with *. Comma-separated.",
+                "es": "Modelos cuyos peces son más grandes, con aletas largas de borde dorado y escamas brillantes: palabras del nombre del modelo, o patrones con *. Separados por comas.",
+                "de": "Modelle, deren Fische größer sind, mit langen goldgesäumten Flossen und glänzenden Schuppen: Wörter des Modellnamens oder Muster mit *. Durch Kommas getrennt.",
+                "zh-Hant": "魚較大、有金邊長鰭與亮麗鱗片的模型：模型名稱中的字詞，或含 * 的模式，以逗號分隔。",
+                "zh-Hans": "鱼较大、有金边长鳍与亮丽鳞片的模型：模型名称中的词，或含 * 的模式，用逗号分隔。"
+              }
+            },
+            "type": "string"
+          },
+          "junior": {
+            "title": "Small fish: models",
+            "description": "Models whose fish are smaller, with short fins. The rest are normal fish.",
+            "default": "haiku, mini, nano, lite, small, ollama, local, llama*, gemma*, phi*, *:*b",
+            "x-ui": {
+              "label": {
+                "en": "Small fish: models",
+                "es": "Peces pequeños: modelos",
+                "de": "Kleine Fische: Modelle",
+                "zh-Hant": "小魚：模型",
+                "zh-Hans": "小鱼：模型"
+              },
+              "help": {
+                "en": "Models whose fish are smaller, with short fins. The rest are normal fish.",
+                "es": "Modelos cuyos peces son más pequeños, de aletas cortas. Los demás son peces normales.",
+                "de": "Modelle, deren Fische kleiner sind, mit kurzen Flossen. Die übrigen sind normale Fische.",
+                "zh-Hant": "魚較小、鰭較短的模型。其餘是一般的魚。",
+                "zh-Hans": "鱼较小、鳍较短的模型。其余是普通的鱼。"
+              }
+            },
+            "type": "string"
+          }
+        }
+      },
+      "animated": true,
+      "urgent": true
+    }
+  ],
+  "sources": [
+    {
+      "type": "aquarium/day",
+      "name": {
+        "en": "Today in the tank",
+        "es": "Hoy en la pecera",
+        "de": "Heute im Aquarium",
+        "zh-Hant": "今天的魚缸",
+        "zh-Hans": "今天的鱼缸"
+      },
+      "description": {
+        "en": "Turns finished today, how many with a pull request, and how long your sessions waited for you at the glass, counted from the Agents plugin’s sessions and kept until the day ends. Feeding time shows it at its end.",
+        "es": "Turnos terminados hoy, cuántos con pull request y cuánto te esperaron tus sesiones en el cristal, contado de las sesiones del plugin Agentes y guardado hasta que acaba el día. La hora de comer lo enseña al final.",
+        "de": "Heute beendete Durchgänge, wie viele mit Pull-Request und wie lange deine Sitzungen an der Scheibe auf dich gewartet haben, gezählt aus den Sitzungen des Agenten-Plugins und bis zum Tagesende gespeichert. Die Fütterungszeit zeigt es am Ende.",
+        "zh-Hant": "今天完成的回合、幾個附拉取請求，以及你的工作階段在玻璃前等了你多久，依「代理」外掛的工作階段計算，保留到當天結束。餵食時間結束時會顯示。",
+        "zh-Hans": "今天完成的回合、几个附拉取请求，以及你的会话在玻璃前等了你多久，按“智能体”插件的会话计算，保留到当天结束。喂食时间结束时会显示。"
+      },
+      "polled": true,
+      "intervalMs": 60000,
+      "reads": [
+        "agents/sessions"
+      ],
+      "options": null
+    }
+  ],
+  "interludes": [
+    {
+      "type": "aquarium/feeding",
+      "name": {
+        "en": "Feeding time!",
+        "es": "¡Hora de comer!",
+        "de": "Fütterungszeit!",
+        "zh-Hant": "餵食時間！",
+        "zh-Hans": "喂食时间！"
+      },
+      "description": {
+        "en": "Now and then, your aquarium full screen for half a minute: food falls, the real fish of the moment rise to eat (the ones that finished first) and, at the end, today in the tank (turns finished, pull requests, how long they waited for you). Never while something waits for you at the glass. Set how often in the screen’s interludes.",
+        "es": "De vez en cuando, tu pecera a pantalla completa durante medio minuto: cae la comida, los peces reales del momento suben a comer (primero los que terminaron) y, al final, el día en la pecera (turnos terminados, pull requests, cuánto te esperaron). Nunca mientras algo te espera en el cristal. Cada cuánto se elige en los interludios de la pantalla.",
+        "de": "Ab und zu dein Aquarium im Vollbild für eine halbe Minute: Futter fällt, die echten Fische des Moments steigen zum Fressen auf (die fertigen zuerst), und am Ende der Tag im Aquarium (beendete Durchgänge, Pull-Requests, wie lange sie auf dich gewartet haben). Nie, während an der Scheibe etwas auf dich wartet. Wie oft, stellst du in den Zwischenspielen des Bildschirms ein.",
+        "zh-Hant": "每隔一段時間，你的魚缸全螢幕半分鐘：飼料落下，當下真實的魚游上來吃（完成的先吃），最後顯示今天的魚缸（完成的回合、拉取請求、等了你多久）。玻璃前有事等你時絕不播放。多久一次在螢幕的插播設定中選擇。",
+        "zh-Hans": "每隔一段时间，你的鱼缸全屏半分钟：饲料落下，当下真实的鱼游上来吃（完成的先吃），最后显示今天的鱼缸（完成的回合、拉取请求、等了你多久）。玻璃前有事等你时绝不播放。多久一次在屏幕的插播设置中选择。"
+      },
+      "icon": "fish",
+      "fps": 6,
+      "preview": {
+        "video": "docs/feeding.webm",
+        "poster": "docs/feeding.jpg"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "aquarium",
+      "name": {
+        "en": "Aquarium",
+        "es": "Pecera",
+        "de": "Aquarium",
+        "zh-Hant": "魚缸",
+        "zh-Hans": "鱼缸"
+      },
+      "icon": "fish",
+      "widgets": [
+        "aquarium/tank"
+      ],
+      "layouts": [
+        "wide",
+        "square"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-aquarium/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-aquarium#readme"
+  },
+  "resources": {
+    "memoryMb": 60,
+    "cpu": "medium",
+    "note": {
+      "en": "No pictures: everything is drawn; the tank of the moment is kept, one per size (a few MB). Feeding time paints 6 frames a second while it plays.",
+      "es": "Sin imágenes: todo se dibuja; se guarda la pecera del momento, una por tamaño (unos pocos MB). La hora de comer pinta 6 fotogramas por segundo mientras dura.",
+      "de": "Keine Bilder: alles wird gezeichnet; das Aquarium des Moments wird behalten, eines pro Größe (ein paar MB). Die Fütterung malt 6 Bilder pro Sekunde, solange sie läuft.",
+      "zh-Hant": "沒有圖片：全部即時繪製；當下的魚缸依尺寸各保留一份（幾 MB）。餵食時間播放時每秒繪製 6 格。",
+      "zh-Hans": "没有图片：全部实时绘制；当下的鱼缸按尺寸各保留一份（几 MB）。喂食时间播放时每秒绘制 6 帧。"
+    }
+  }
+}
