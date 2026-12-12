@@ -1,0 +1,88 @@
+{
+  "name": "kiosko-plugin-aquarium",
+  "version": "0.1.0",
+  "description": "Your AI agent sessions as fish in a calm aquarium for the office screen: they swim while they work, press against the glass with a big tag when they need you (the longest waiting in front), rise to the surface for food when they finish, open a treasure chest with a pull request, cloud the water on an API error and sleep among the plants when they stop. Subagents are fry; feeding time now and then.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
+  "keywords": [
+    "kiosko",
+    "kiosko-plugin",
+    "lcd",
+    "widgets",
+    "scene",
+    "agents",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "aquarium",
+    "fish"
+  ],
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-aquarium#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kiosko-lcd/kiosko-plugin-aquarium.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kiosko-lcd/kiosko-plugin-aquarium/issues"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "kiosko": {
+    "plugin": "./dist/index.js",
+    "id": "aquarium",
+    "sdk": "^0.2.0",
+    "requires": [
+      "agents/sessions",
+      "source-deps"
+    ],
+    "optional": [
+      "weather/current",
+      "calls/active"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "de",
+      "zh-Hant",
+      "zh-Hans"
+    ],
+    "manifest": "./kiosko-manifest.json"
+  },
+  "files": [
+    "dist",
+    "docs/aquarium.png",
+    "docs/feeding.webm",
+    "docs/feeding.jpg",
+    "kiosko-manifest.json",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=2 \"src/**/*.test.ts\"",
+    "check": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@kiosko/sdk": "^0.2.0"
+  },
+  "devDependencies": {
+    "@kiosko/sdk": "^0.2.29",
+    "@loksly/agent-sessions": "^0.2.29",
+    "@loksly/lcd-canvas-kit": "^0.2.0",
+    "@napi-rs/canvas": "^1.0.10",
+    "@types/node": "^24.0.0",
+    "dejavu-fonts-ttf": "^2.37.3",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}
