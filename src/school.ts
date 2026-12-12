@@ -179,7 +179,7 @@ export function geometryOf(w: number): Geometry {
   const x1 = glassX0 - 40;
   const y0 = wide ? 185 : 175, y1 = 338;
   // The water: a staggered grid, two or three rows.
-  const cols = Math.max(2, Math.floor((x1 - x0) / 165));
+  const cols = Math.max(2, Math.floor((x1 - x0) / (wide ? 195 : 165)));
   const rows = wide ? 2 : 3;
   const cells: { x: number; y: number }[] = [];
   for (let r = 0; r < rows; r++) {
@@ -196,7 +196,7 @@ export function geometryOf(w: number): Geometry {
   const front = Array.from({ length: n }, (_, k) => ({ x: Math.round(glassX1 - slotW * (k + 0.55)), scale: k === 0 ? 1.12 : 0.92 }));
   // The surface: from past the cave to the glass.
   const top: number[] = [];
-  for (let x = x0 + 60; x <= glassX0 - 80; x += 210) top.push(Math.round(x));
+  for (let x = x0 + 60; x <= glassX0 - 80; x += 250) top.push(Math.round(x));
   const beds = [Math.round(caveW * 0.42), Math.round(caveW * 0.42 + 120), Math.round(caveW * 0.42 + 240)].filter((x) => x < x1 - 60);
   return {
     w,

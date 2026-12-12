@@ -484,8 +484,13 @@ export default definePlugin({
   license: 'MIT',
   icon: 'fish',
   permissions: { sources: [SESSIONS, WEATHER, CALLS] },
+  // Measured: painting the bar off the panel, 5000 frames in a row (a reused canvas) settle 70 MB over
+  // Node's own (the tank of the moment kept, the rest freed); its paints take 8–11 ms, 100 ms when the tank
+  // is composed again (a new size or light). In a sandbox of Kiosko 0.2.29, isolated, with real sessions on a
+  // 1920×462 bar and a 320×240 screen: at rest (5 min) its process held at most 195 MB and used 2.0 % of a
+  // core; with feeding time every 3 minutes for 34 s (8 min), at most 270 MB and 13.7 % of a core.
   resources: {
-    memoryMb: 40,
+    memoryMb: 60,
     cpu: 'medium',
     note: L(
       'No pictures: everything is drawn; the tank of the moment is kept, one per size (a few MB). Feeding time paints 6 frames a second while it plays.',

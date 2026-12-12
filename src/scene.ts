@@ -28,9 +28,10 @@ export type LabelMode = 'agent' | 'state' | 'none';
 
 /** What moves, frame by frame, in an animation (none: the still picture). */
 export type Motion =
-  | { kind: 'swim'; t: number; i: number }
-  | { kind: 'move'; t: number; i: number; from: Record<string, { x: number; y: number; place: Place }>; gone: Gone[] }
-  | { kind: 'chest'; t: number; i: number }
+  /** `loop`: seconds since a long run of swimming began (the demo video), so the loops go on without a jump. */
+  | { kind: 'swim'; t: number; i: number; loop?: number }
+  | { kind: 'move'; t: number; i: number; from: Record<string, { x: number; y: number; place: Place }>; gone: Gone[]; loop?: number }
+  | { kind: 'chest'; t: number; i: number; loop?: number }
   | { kind: 'feed'; t: number; i: number; fps: number };
 
 export interface Gone {
@@ -345,7 +346,7 @@ function paintTank(g: Graphics, W: number, light: Light, weather: Weather, schoo
   }
   // Night and the weather: darker.
   if (light === 'night') {
-    g.fillStyle = 'rgba(4,10,30,0.25)';
+    g.fillStyle = 'rgba(4,10,30,0.34)';
     g.fillRect(0, SURFACE, W, H);
   }
   if (weather.dim > 0) {
@@ -448,9 +449,11 @@ function orbit(f: Fish, phase: number): { x: number; y: number; dir: number } {
 export function placeFish(input: Pick<SceneInput, 'school' | 'motion' | 'now'>): Placed[] {
   const m = input.motion;
   const i = frameOf(m);
+  const loop = m && 'loop' in m ? m.loop : undefined;
   const t = m && m.t > 0 && m.t < 1 ? m.t : 0;
-  // A little different every minute: the loops move on with the clock.
-  const minute = Math.floor(input.now / 60_000);
+  // A little different every minute: the loops move on with the clock (in the demo video, with its own clock).
+  const minute = loop !== undefined ? 0 : Math.floor(input.now / 60_000);
+  const swimT = loop !== undefined ? loop / 3 : t;
   const out: Placed[] = [];
   for (const f of input.school.fish) {
     const seed = hashString(f.id);
@@ -458,16 +461,16 @@ export function placeFish(input: Pick<SceneInput, 'school' | 'motion' | 'now'>):
     let x = f.x, y = f.y, dir: number = f.dir, tail = Math.sin(seed) * 0.3, mouth = 0, tilt = 0, lean = 0;
     if (f.place === 'water') {
       const moving = m?.kind === 'swim' || m?.kind === 'move' || m?.kind === 'chest';
-      const o = orbit(f, p0 + (moving ? t * SPEED[f.activity] * 2.2 : 0));
+      const o = orbit(f, p0 + (moving ? swimT * SPEED[f.activity] * 2.2 : 0));
       x = o.x;
       y = o.y;
       // Turning (narrower) only while moving; a still picture faces one way.
       dir = moving ? o.dir : o.dir >= 0 ? 1 : -1;
       if (i >= 0) tail = Math.sin(i * (f.activity === 'swim' ? 2.1 : 1.1) + seed) * (f.activity === 'swim' ? 1 : 0.45);
-      if (f.activity === 'think') tilt = 0.12 * Math.sin(p0 + t * 3);
+      if (f.activity === 'think') tilt = 0.12 * Math.sin(p0 + swimT * 3);
     } else if (f.place === 'surface') {
       tilt = -0.42;
-      x = f.x + ORBIT.ready[0] * Math.sin(p0 + (i >= 0 ? t * 2 : 0));
+      x = f.x + ORBIT.ready[0] * Math.sin(p0 + (i >= 0 ? swimT * 2 : 0));
       mouth = i >= 0 ? 0.5 + 0.5 * Math.sin(i * 1.3 + seed) : 0.6;
       if (i >= 0) tail = Math.sin(i * 0.9 + seed) * 0.4;
     } else if (f.place === 'bottom') {
@@ -476,7 +479,7 @@ export function placeFish(input: Pick<SceneInput, 'school' | 'motion' | 'now'>):
     } else if (f.place === 'glass') {
       // Taps on the glass now and then: leaning forward, mouth open (no flashes).
       if (m?.kind === 'swim' && i >= 0) {
-        const k = Math.max(0, Math.sin((t * 3 + (f.slot ? 0.4 : 0)) * Math.PI * 2));
+        const k = Math.max(0, Math.sin((swimT * 3 + (f.slot ? 0.4 : 0)) * Math.PI * 2));
         lean = k * k;
         mouth = lean;
         tail = Math.sin(i * 1.4 + seed);
@@ -487,8 +490,9 @@ export function placeFish(input: Pick<SceneInput, 'school' | 'motion' | 'now'>):
       const from = m.from[f.id];
       const k = smooth(m.t);
       if (from) {
-        x = from.x + (x - from.x) * k;
-        y = from.y + (y - from.y) * k;
+        // What is left of the way from its old spot (a fish that stays keeps swimming its loop).
+        x += (from.x - f.x) * (1 - k);
+        y += (from.y - f.y) * (1 - k);
         if (Math.abs(from.x - f.x) > 2 && f.place !== 'glass') dir = f.x > from.x ? 1 : -1;
       } else alpha = Math.min(1, m.t * 2.5);
     }
@@ -514,7 +518,7 @@ function rankFeed(f: Fish): number {
 export function flakesOf(school: School): { x: number; at: number; who: string | null }[] {
   const W = school.w;
   const eaters = [...school.fish].filter((f) => f.place !== 'glass').sort((a, b) => rankFeed(a) - rankFeed(b) || a.x - b.x);
-  const n = Math.max(14, eaters.length * 3);
+  const n = Math.max(20, eaters.length * 4);
   return Array.from({ length: n }, (_, j) => ({
     x: Math.round(W * 0.14 + (school.geo.glass.x0 - W * 0.14) * noise(j * 5 + 3)),
     at: 0.06 + 0.42 * (j / n) + 0.04 * noise(j + 1),
@@ -563,7 +567,7 @@ function paintFlakes(g: Graphics, tr: Transform, school: School, t: number): voi
     g.save();
     g.translate(tr.ox + x * s, tr.oy + y * s);
     g.rotate(j + t * 6);
-    g.fillRect(-4 * s, -2.5 * s, 8 * s, 5 * s);
+    g.fillRect(-6 * s, -4 * s, 12 * s, 8 * s);
     g.restore();
   }
 }
@@ -621,7 +625,7 @@ function paintLabels(g: Graphics, input: SceneInput, tr: Transform, box: Box, pl
     const color = f.activity === 'ink' ? theme.colors.alert : f.activity === 'ready' ? theme.colors.ok : theme.colors.inkDim;
     if (f.place === 'surface') {
       // In the dark strip of the lid above it: one line, project and "done".
-      const text = kit.truncate(g, `${nameOf(f, input.labels)} · ${input.t(WORDS.done)}`, Math.max(60, 260 * tr.s), f1);
+      const text = kit.truncate(g, `${nameOf(f, input.labels)} · ${input.t(WORDS.done)}`, Math.max(60, 236 * tr.s), f1);
       pill(g, input, text, cx, tr.oy + (SURFACE / 2 - 2) * tr.s, Math.max(9, Math.round(Math.min(L, (SURFACE - 14) * tr.s))), theme.colors.ok);
       return;
     }
@@ -824,14 +828,23 @@ export function hitRects(input: Pick<SceneInput, 'school' | 'now'>, box: Box): {
 function paintInk(g: Graphics, tr: Transform, p: Placed, t: number): void {
   const s = tr.s;
   const seed = hashString(p.fish.id);
+  // Turbid water around it, then the ink.
+  const cx0 = tr.ox + p.x * s, cy0 = tr.oy + p.y * s, R = p.fish.size * 1.05 * s;
+  const murk = g.createRadialGradient(cx0, cy0, R * 0.2, cx0, cy0, R);
+  murk.addColorStop(0, 'rgba(96,104,84,0.42)');
+  murk.addColorStop(1, 'rgba(96,104,84,0)');
+  g.fillStyle = murk;
+  g.beginPath();
+  g.ellipse(cx0, cy0, R, R * 0.7, 0, 0, Math.PI * 2);
+  g.fill();
   for (let k = 0; k < 7; k++) {
     const a = (k / 7) * Math.PI * 2 + seed;
     const r = p.fish.size * (0.35 + 0.25 * noise(seed + k)) * (1 + t * 0.25);
     const cx = tr.ox + (p.x + Math.cos(a) * r * 0.8) * s, cy = tr.oy + (p.y + Math.sin(a) * r * 0.45) * s;
     const rr = p.fish.size * (0.28 + 0.12 * noise(seed + k + 9)) * s;
     const ig = g.createRadialGradient(cx, cy, 0, cx, cy, rr);
-    ig.addColorStop(0, 'rgba(28,20,44,0.55)');
-    ig.addColorStop(1, 'rgba(28,20,44,0)');
+    ig.addColorStop(0, 'rgba(22,14,36,0.72)');
+    ig.addColorStop(1, 'rgba(22,14,36,0)');
     g.fillStyle = ig;
     g.beginPath();
     g.arc(cx, cy, rr, 0, Math.PI * 2);
@@ -925,6 +938,8 @@ export function paintScene(g: Graphics, box: Box, input: SceneInput): void {
   const m = input.motion;
   const i = frameOf(m);
   const t = m && m.t > 0 && m.t < 1 ? m.t : 0;
+  // The loops of the swimmers (bubbles, z's): on and on in the demo video.
+  const tl = m && 'loop' in m && m.loop !== undefined ? m.loop / 3 : t;
   const feed = m?.kind === 'feed';
   const school = input.school;
   const geo = school.geo;
@@ -994,7 +1009,7 @@ export function paintScene(g: Graphics, box: Box, input: SceneInput): void {
         }
       }
     } else {
-      paintSideFish(g, { x: X(p.x), y: Y(p.y), size: f.size * s, look: f.look, rank: f.rank, dir: p.dir, tail: p.tail, mouth: p.mouth, asleep: f.activity === 'sleep', tilt: p.tilt });
+      paintSideFish(g, { x: X(p.x), y: Y(p.y), size: f.size * s, look: f.look, rank: f.rank, dir: p.dir, tail: p.tail, mouth: p.mouth, asleep: f.activity === 'sleep' && (!feed || p.y > SAND - 30), tilt: p.tilt });
     }
     // Fry, behind their fish.
     if (f.fry && f.place === 'water') {
@@ -1011,12 +1026,12 @@ export function paintScene(g: Graphics, box: Box, input: SceneInput): void {
     if (f.place === 'water' && f.activity !== 'ink') {
       const n = f.activity === 'swim' ? 3 : 1;
       for (let k = 0; k < n; k++) {
-        const rise = i >= 0 ? ((t * (f.activity === 'swim' ? 2.5 : 1) + k / n + noise(seed + k)) % 1) : (k + 0.5) / (n + 1);
+        const rise = i >= 0 ? ((tl * (f.activity === 'swim' ? 2.5 : 1) + k / n + noise(seed + k)) % 1) : (k + 0.5) / (n + 1);
         const bx = p.x + (p.dir >= 0 ? 1 : -1) * f.size * 0.32 + 5 * Math.sin(rise * 9 + k), by = p.y - f.size * 0.12 - rise * 90;
         paintBubble(g, X(bx), Y(by), (2.5 + 2 * noise(seed + k)) * s, 1 - rise * 0.5);
       }
-    } else if (f.activity === 'sleep') {
-      const rise = i >= 0 ? (t * 0.8) % 1 : 0.4;
+    } else if (f.activity === 'sleep' && !feed) {
+      const rise = i >= 0 ? (tl * 0.8) % 1 : 0.4;
       g.fillStyle = rgba('#e8f4ff', 0.75 - rise * 0.4);
       g.font = `bold ${Math.round((12 + rise * 6) * s)}px ${theme.fonts.sansBold}`;
       g.fillText('z', X(p.x + 30 + rise * 10), Y(p.y - 26 - rise * 40));
@@ -1029,6 +1044,11 @@ export function paintScene(g: Graphics, box: Box, input: SceneInput): void {
       g.ellipse(X(p.x + (p.dir >= 0 ? 1 : -1) * f.size * 0.3), Y(SURFACE + 1), r * s, r * 0.25 * s, 0, 0, Math.PI * 2);
       g.stroke();
     }
+  }
+  // Night: the fish in the same dim light as the water.
+  if (input.light === 'night') {
+    g.fillStyle = 'rgba(6,14,40,0.2)';
+    g.fillRect(box.x, box.y, box.w, box.h);
   }
   if (feed) paintFlakes(g, tr, school, t);
   // Labels: small ones in the water, big tags at the glass.
@@ -1044,14 +1064,14 @@ export function paintScene(g: Graphics, box: Box, input: SceneInput): void {
     // "Yum!" over the first to eat.
     const firstUp = [...feedOrder(school)].sort((a, b) => a[1] - b[1])[0];
     const p = firstUp && placed.find((q) => q.fish.id === firstUp[0]);
-    if (p && t > 0.25 && t < 0.45) pill(g, input, input.t(WORDS.yum), X(p.x), Y(p.y - p.fish.size * 0.5) - L, L, theme.colors.ok);
+    if (p && t > 0.25 && t < 0.45) pill(g, input, input.t(WORDS.yum), X(p.x), Math.max(Y(SURFACE + 24), Y(p.y - p.fish.size * 0.45) - L), Math.round(L * 1.3), theme.colors.ok);
   }
   if (feed && m) {
     if (m.t < 0.14) {
       const k = m.t < 0.1 ? 1 : (0.14 - m.t) / 0.04;
       g.save();
       g.globalAlpha = k;
-      pill(g, input, input.t(WORDS.feeding), box.x + box.w / 2, box.y + Math.max(L * 2, box.h * 0.22), Math.round(L * 2), theme.colors.ok);
+      pill(g, input, input.t(WORDS.feeding), box.x + box.w / 2, box.y + Math.max(L * 2.5, box.h * 0.3), Math.round(L * 2.6), theme.colors.ok);
       g.restore();
     }
     const end = Math.max(0, (m.t - 0.82) / 0.18);

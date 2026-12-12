@@ -104,7 +104,7 @@ test('feeding time: the real tank of the moment, the finished ones eat first, ne
   const others = school.fish.filter((f) => f.place !== 'surface');
   assert.ok(others.every((f) => order.get(f.id)! > order.get(ready.id)!));
   const flakes = flakesOf(school);
-  assert.ok(flakes.length >= 14);
+  assert.ok(flakes.length >= 20);
   assert.equal(flakes[0]!.who, ready.id);
   const base = createBaseContext({ now: NOW, locale: 'es' });
   const api = { createCanvas: (w: number, h: number) => createCanvas(w, h), loadImage } as never;
