@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
@@ -119,5 +120,5 @@ test('feeding time: the real tank of the moment, the finished ones eat first, ne
 
 test('the plugin declares what it reads', () => {
   assert.deepEqual([...plugin.permissions!.sources!].sort(), ['agents/sessions', 'calls/active', 'weather/current']);
-  assert.equal(plugin.version, '0.1.0');
+  assert.equal(plugin.version, JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
 });

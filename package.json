@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-aquarium",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your AI agent sessions as fish in a calm aquarium for the office screen: they swim while they work, press against the glass with a big tag when they need you (the longest waiting in front), rise to the surface for food when they finish, open a treasure chest with a pull request, cloud the water on an API error and sleep among the plants when they stop. Subagents are fry; feeding time now and then.",
   "type": "module",
   "license": "MIT",
@@ -55,7 +55,7 @@
   },
   "files": [
     "dist",
-    "docs/aquarium.png",
+    "docs/tank.png",
     "docs/feeding.webm",
     "docs/feeding.jpg",
     "kiosko-manifest.json",

@@ -483,6 +483,8 @@ export default definePlugin({
   author: 'Kiosko',
   license: 'MIT',
   icon: 'fish',
+  // A scene too, besides its widget's own category: the store lists it under both.
+  category: 'scene',
   permissions: { sources: [SESSIONS, WEATHER, CALLS] },
   // Measured: painting the bar off the panel, 5000 frames in a row (a reused canvas) settle 70 MB over
   // Node's own (the tank of the moment kept, the rest freed); its paints take 8–11 ms, 100 ms when the tank

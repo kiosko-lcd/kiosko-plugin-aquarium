@@ -19,7 +19,8 @@ const sources = (locale: string, call = false) => ({ 'agents/sessions': { sessio
 const save = (name: string, c: { toBuffer(t: 'image/png'): Buffer }) => writeFileSync(new URL(name, out), c.toBuffer('image/png'));
 const swim = { kind: 'swim', t: 0.3, i: 5 } as const;
 
-save('aquarium.png', paint({ width: 1920, height: 462, now: NOW, sources: sources('en'), locale: 'en', options: { light: 'day' }, motion: swim }));
+// docs/<widget>.png is the widget's picture in the store.
+save('tank.png', paint({ width: 1920, height: 462, now: NOW, sources: sources('en'), locale: 'en', options: { light: 'day' }, motion: swim }));
 save('aquarium-es-dusk.png', paint({ width: 1920, height: 462, now: NOW, sources: sources('es', true), locale: 'es', options: { light: 'dusk' }, motion: swim }));
 save('aquarium-night.png', paint({ width: 1920, height: 462, now: NOW, sources: sources('de'), locale: 'de', options: { light: 'night' } }));
 // The smaller screens side by side.
@@ -35,4 +36,4 @@ for (const [w, h, theme, locale] of shots) {
   x += w + 16;
 }
 save('screens.png', sheet);
-console.log('docs: aquarium.png, aquarium-es-dusk.png, aquarium-night.png, screens.png');
+console.log('docs: tank.png, aquarium-es-dusk.png, aquarium-night.png, screens.png');

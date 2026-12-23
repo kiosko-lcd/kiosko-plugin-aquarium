@@ -4,7 +4,7 @@ Your AI agent sessions as **fish in a big, calm aquarium** for the office screen
 
 A plugin for [Kiosko](https://github.com/kiosko-lcd/kiosko), the widget mosaic for small USB LCD panels.
 
-![Aquarium](docs/aquarium.png)
+![Aquarium](docs/tank.png)
 
 ![A minute in the aquarium](docs/demo.gif)
 
@@ -92,7 +92,7 @@ Options: those of the widget, and:
 
 | | |
 |---|---|
-| Light | [day](docs/aquarium.png) · [dusk, on the phone (in Spanish)](docs/aquarium-es-dusk.png) · [night (in German)](docs/aquarium-night.png) |
+| Light | [day](docs/tank.png) · [dusk, on the phone (in Spanish)](docs/aquarium-es-dusk.png) · [night (in German)](docs/aquarium-night.png) |
 | Smaller screens | [800×480, 320×240, ESP32 172×320, e-ink 400×300](docs/screens.png) |
 | Moving | [the README's clip](docs/demo.gif) · [feeding time (video)](docs/feeding.webm) |
 
