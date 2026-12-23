@@ -9,7 +9,7 @@
     "zh-Hant": "魚缸",
     "zh-Hans": "鱼缸"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "Your AI agent sessions as fish in a calm aquarium: what needs you presses against the glass with a big tag. Feeding time now and then.",
     "es": "Tus sesiones de agentes IA como peces en una pecera tranquila: lo que te necesita se pega al cristal con una etiqueta grande. De vez en cuando, hora de comer.",
@@ -36,7 +36,8 @@
     "zh-Hans"
   ],
   "categories": [
-    "agents"
+    "agents",
+    "scene"
   ],
   "tags": [
     "agents",
@@ -494,6 +495,7 @@
           }
         }
       },
+      "screenshot": "docs/tank.png",
       "animated": true,
       "urgent": true
     }
